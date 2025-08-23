@@ -140,7 +140,7 @@ def main(pmin, rmin, rper, log, log_path, cookie_file):
             tqdm.write(msg)
             raise FileNotFoundError(msg)
         with open(cookie_file) as file:
-            cookies = json.loads(file.read().replace('lax','Lax').replace('no_restriction','None').replace('strict','Strict'))
+            cookies = json.loads(file.read().replace('lax','Lax').replace('null','"None"').replace('strict','Strict'))
             cookie = next((c for c in cookies if c.get("name") == ".ROBLOSECURITY"), None)
             if not cookie:
                 tqdm.write("ROBLOSECURITY cookie not found.")
@@ -154,7 +154,7 @@ def main(pmin, rmin, rper, log, log_path, cookie_file):
             raise
         try:
             WebDriverWait(driver, 10).until(ec.element_to_be_clickable((By.CSS_SELECTOR, ".btn-icon-text"))).click()
-            WebDriverWait(driver, 10).until(ec.element_to_be_clickable((By.XPATH, "//button[@type='button']"))).click()
+            WebDriverWait(driver, 10).until(ec.element_to_be_clickable((By.CSS_SELECTOR, "button.MuiButtonBase-root:nth-child(5)"))).click()
         except TimeoutException:
             tqdm.write("Login buttons not found or clickable.")
             raise
